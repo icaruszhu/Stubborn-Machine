@@ -24,6 +24,31 @@ The driver code is supplied
 
 **Note:** GP1 is physical pin 2 on the Raspberry Pi Pico; The board can have two motors. Only Motor is needed. Motor 2 is unused at the moment.
 
+```
+                         RASPBERRY PI PICO
+
+Start button:
+GP1  ------------------- button ------------------- GND
+                         No resistor required
+
+Collision switch:
+GP0  ---------------- collision switch ------------ GND
+                         No resistor required
+
+Keyestudio microphone:
+GP26 <------------------ AO or S
+3V3  ------------------> VCC or +
+GND  ------------------> GND or -
+
+Collision LED:
+GP27 ---- 220-330 ohm resistor ---- LED long leg (+)
+GND  ------------------------------ LED short leg (-)
+
+Motor:
+Motor 1 <-------------- Kitronik Motor 1 output
+Battery --------------> Kitronik motor power input
+```
+
 # Main code 
-See `stubborn.py`,  which can be saved as `code.py` on the pico board.
+See [stubborn.py](https://github.com/icaruszhu/Stubborn-Machine/blob/main/stubborn.py),  which can be saved as `code.py` on the pico board.
 Make sure the Kitronink's driver code is in the same directory. 
